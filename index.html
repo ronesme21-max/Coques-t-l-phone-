@@ -1,476 +1,138 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f6f5f1">
-  <meta name="description" content="Shield — des coques de téléphone élégantes, résistantes et pensées pour le quotidien.">
-  <title>Shield — Protège ton style</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --ink: #1e211e;
-      --muted: #777a72;
-      --paper: #f6f5f1;
-      --white: #fff;
-      --green: #344c3b;
-      --lime: #d7ed9a;
-      --line: #e8e7e1;
-      --serif: Georgia, "Times New Roman", serif;
-    }
-
-    * { box-sizing: border-box; }
-    [hidden] { display: none !important; }
-    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: "DM Sans", sans-serif; }
-    button, input { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; text-decoration: none; }
-    button { color: inherit; }
-    .announcement { background: var(--green); color: white; text-align: center; padding: 10px 16px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
-    .announcement span { color: var(--lime); }
-    .site-header { position: sticky; z-index: 10; top: 0; background: rgba(246,245,241,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(30,33,30,.07); }
-    .header-inner { max-width: 1280px; height: 76px; padding: 0 42px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
-    .logo { font-family: "Manrope", sans-serif; font-size: 25px; font-weight: 800; letter-spacing: -.09em; }
-    .logo-mark { display: inline-flex; align-items: center; justify-content: center; width: 25px; height: 25px; margin-right: 5px; border: 2px solid var(--green); border-radius: 9px 9px 12px 12px; color: var(--green); font-size: 14px; vertical-align: 2px; letter-spacing: 0; }
-    .desktop-nav { display: flex; align-items: center; gap: 34px; }
-    .desktop-nav a { color: #555950; font-size: 13px; transition: color .2s; }
-    .desktop-nav a:hover { color: var(--green); }
-    .header-actions { display: flex; align-items: center; gap: 10px; }
-    .icon-button { min-width: 42px; height: 42px; border: 0; border-radius: 50%; background: transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background .2s, transform .2s; }
-    .icon-button:hover { background: #eae9e2; transform: translateY(-1px); }
-    .cart-button { position: relative; font-size: 13px; }
-    .cart-count { position: absolute; top: 1px; right: 0; min-width: 17px; height: 17px; padding: 0 4px; display: grid; place-items: center; border-radius: 20px; background: var(--green); color: white; font-size: 10px; }
-    .menu-button { display: none; }
-    .hero { max-width: 1280px; min-height: 590px; margin: auto; padding: 52px 42px 62px; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 30px; }
-    .hero-copy { position: relative; z-index: 1; padding: 20px 0 20px 30px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
-    .eyebrow::before { width: 22px; height: 1px; background: currentColor; content: ""; }
-    h1, h2, h3, p { margin-top: 0; }
-    .hero h1 { max-width: 510px; margin: 24px 0 20px; font-family: "Manrope", sans-serif; font-size: clamp(48px, 6.4vw, 82px); font-weight: 500; line-height: .99; letter-spacing: -.075em; }
-    .hero h1 em { color: var(--green); font-family: var(--serif); font-weight: 400; }
-    .hero-copy > p { max-width: 390px; margin-bottom: 30px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-    .button-primary { min-height: 49px; padding: 0 22px; display: inline-flex; align-items: center; justify-content: center; gap: 13px; border: 0; border-radius: 3px; background: var(--green); color: white; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s; }
-    .button-primary:hover { background: #263a2d; transform: translateY(-2px); }
-    .button-primary .arrow { font-size: 17px; }
-    .hero-note { display: flex; align-items: center; gap: 11px; margin-top: 43px; color: var(--muted); font-size: 11px; }
-    .avatars { display: flex; }
-    .avatar { width: 26px; height: 26px; margin-right: -7px; display: grid; place-items: center; border: 2px solid var(--paper); border-radius: 50%; background: #d9b7a4; font-size: 9px; }
-    .avatar:nth-child(2) { background: #a8b7a0; }
-    .avatar:nth-child(3) { background: #d5ca9b; }
-    .hero-visual { position: relative; height: 470px; overflow: hidden; border-radius: 190px 190px 4px 4px; background: #e7e8df; }
-    .hero-visual img { width: 100%; height: 100%; object-fit: cover; object-position: center 54%; }
-    .hero-sticker { position: absolute; right: 24px; bottom: 24px; width: 105px; height: 105px; padding: 14px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); text-align: center; font-size: 11px; font-weight: 700; line-height: 1.4; transform: rotate(9deg); }
-    .trust-bar { padding: 20px 30px; display: flex; justify-content: center; flex-wrap: wrap; gap: 18px 62px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: #51554d; font-size: 11px; }
-    .trust-bar span { display: inline-flex; align-items: center; gap: 9px; }
-    .trust-bar b { color: var(--green); font-size: 16px; }
-    .section { max-width: 1280px; margin: auto; padding: 105px 42px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 22px; margin-bottom: 38px; }
-    .section-heading h2 { margin: 13px 0 0; font-family: "Manrope", sans-serif; font-size: clamp(34px, 4vw, 50px); font-weight: 500; letter-spacing: -.065em; }
-    .section-heading > p { max-width: 320px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.7; }
-    .filters { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 26px; }
-    .filter-button { padding: 9px 15px; border: 1px solid #deded7; border-radius: 30px; background: transparent; color: #696c65; font-size: 11px; cursor: pointer; transition: .2s; }
-    .filter-button:hover, .filter-button.active { border-color: var(--green); background: var(--green); color: white; }
-    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 21px; }
-    .product-card { min-width: 0; }
-    .product-image { position: relative; height: 300px; overflow: hidden; background: #e9e7df; }
-    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
-    .product-card:hover .product-image img { transform: scale(1.045); }
-    .product-tag { position: absolute; top: 13px; left: 13px; padding: 7px 10px; background: rgba(255,255,255,.92); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
-    .favorite-button { position: absolute; top: 10px; right: 10px; background: rgba(255,255,255,.92); }
-    .favorite-button[aria-pressed="true"] { color: #c45048; }
-    .product-info { padding: 15px 1px 0; }
-    .product-title-row { display: flex; justify-content: space-between; gap: 10px; }
-    .product-title-row h3 { margin-bottom: 5px; font-size: 13px; font-weight: 600; }
-    .product-price { font-size: 13px; font-weight: 600; white-space: nowrap; }
-    .product-info p { margin-bottom: 12px; color: var(--muted); font-size: 11px; }
-    .swatches { display: flex; gap: 6px; }
-    .swatch { width: 16px; height: 16px; padding: 0; border: 1px solid rgba(0,0,0,.14); border-radius: 50%; cursor: pointer; }
-    .swatch[aria-pressed="true"] { outline: 1px solid var(--green); outline-offset: 3px; }
-    .product-add { width: 100%; min-height: 38px; margin-top: 15px; border: 1px solid #dcdcd5; background: transparent; font-size: 11px; cursor: pointer; transition: .2s; }
-    .product-add:hover { border-color: var(--green); background: var(--green); color: white; }
-    .empty-results { grid-column: 1 / -1; padding: 50px 20px; color: var(--muted); text-align: center; }
-    .story { max-width: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; background: #e8e9df; }
-    .story-image { min-height: 435px; }
-    .story-image img { width: 100%; height: 100%; min-height: 435px; object-fit: cover; }
-    .story-copy { max-width: 600px; align-self: center; padding: 70px 10%; }
-    .story-copy h2 { margin: 17px 0; font-family: "Manrope", sans-serif; font-size: clamp(36px, 4vw, 52px); font-weight: 500; letter-spacing: -.07em; line-height: 1.06; }
-    .story-copy p { margin-bottom: 26px; color: #666b61; font-size: 13px; line-height: 1.8; }
-    .text-link { padding-bottom: 4px; border-bottom: 1px solid var(--green); color: var(--green); font-size: 12px; font-weight: 600; }
-    .newsletter { margin: 0 auto; padding: 88px 24px; background: #dce5ce; text-align: center; }
-    .newsletter h2 { margin: 14px 0 10px; font-family: "Manrope", sans-serif; font-size: clamp(32px, 4vw, 45px); font-weight: 500; letter-spacing: -.06em; }
-    .newsletter p { margin-bottom: 24px; color: #636a5e; font-size: 13px; }
-    .newsletter-form { max-width: 420px; margin: auto; display: flex; border-bottom: 1px solid #7d8776; }
-    .newsletter-form input { width: 100%; min-width: 0; padding: 13px 4px; border: 0; outline: 0; background: transparent; font-size: 12px; }
-    .newsletter-form button { padding: 0 8px; border: 0; background: transparent; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .newsletter-message { min-height: 20px; margin: 12px 0 0 !important; color: var(--green) !important; font-size: 12px !important; }
-    footer { padding: 30px 42px; display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 10px; }
-    footer p { margin: 0; }
-    .overlay { position: fixed; z-index: 19; inset: 0; background: rgba(20,25,20,.36); opacity: 0; visibility: hidden; transition: .25s; }
-    .overlay.open { opacity: 1; visibility: visible; }
-    .cart-drawer { position: fixed; z-index: 20; top: 0; right: 0; width: min(420px, 100%); height: 100dvh; padding: 27px; display: flex; flex-direction: column; background: var(--paper); transform: translateX(100%); transition: transform .3s ease; }
-    .cart-drawer.open { transform: translateX(0); }
-    .cart-heading { display: flex; align-items: center; justify-content: space-between; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
-    .cart-heading h2 { margin: 0; font-family: "Manrope", sans-serif; font-size: 24px; letter-spacing: -.05em; }
-    .cart-items { flex: 1; overflow: auto; }
-    .cart-empty { padding: 40px 0; color: var(--muted); font-size: 13px; text-align: center; }
-    .cart-item { padding: 17px 0; display: grid; grid-template-columns: 66px 1fr auto; align-items: center; gap: 13px; border-bottom: 1px solid var(--line); }
-    .cart-item img { width: 66px; height: 76px; object-fit: cover; }
-    .cart-item h3 { margin-bottom: 5px; font-size: 12px; }
-    .cart-item p { margin: 0; color: var(--muted); font-size: 11px; }
-    .cart-quantity { display: inline-flex; align-items: center; gap: 9px; margin-top: 9px; }
-    .cart-quantity button { width: 25px; height: 25px; border: 1px solid #dcdcd5; background: transparent; cursor: pointer; }
-    .cart-quantity span { min-width: 12px; text-align: center; font-size: 11px; }
-    .remove-item { padding: 5px; border: 0; background: none; color: var(--muted); cursor: pointer; }
-    .cart-bottom { padding-top: 20px; border-top: 1px solid var(--line); }
-    .cart-total { display: flex; justify-content: space-between; margin-bottom: 18px; font-size: 13px; }
-    .checkout-button { width: 100%; }
-    .toast { position: fixed; z-index: 30; right: 24px; bottom: 24px; padding: 13px 18px; background: var(--green); color: white; font-size: 12px; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .25s; }
-    .toast.show { opacity: 1; transform: translateY(0); }
-    .mobile-nav { display: none; }
-    @media (max-width: 900px) {
-      .header-inner { padding: 0 24px; }
-      .hero { min-height: 520px; padding: 40px 24px; }
-      .hero-copy { padding-left: 4px; }
-      .hero-visual { height: 410px; }
-      .section { padding: 78px 24px; }
-      .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
-      .product-image { height: clamp(220px, 38vw, 340px); }
-      .story-copy { padding: 55px 8%; }
-    }
-    @media (max-width: 640px) {
-      .announcement { font-size: 9px; }
-      .header-inner { height: 64px; padding: 0 17px; }
-      .desktop-nav { display: none; }
-      .menu-button { display: inline-flex; }
-      .header-actions { gap: 2px; }
-      .mobile-nav { position: absolute; top: 64px; left: 0; right: 0; padding: 8px 22px 18px; background: var(--paper); border-bottom: 1px solid var(--line); }
-      .mobile-nav.open { display: grid; }
-      .mobile-nav a { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
-      .hero { min-height: auto; padding: 39px 19px 30px; grid-template-columns: 1fr; gap: 27px; }
-      .hero-copy { padding: 0; }
-      .hero h1 { max-width: 400px; margin: 17px 0 14px; font-size: clamp(52px, 14vw, 75px); }
-      .hero-copy > p { max-width: 340px; margin-bottom: 22px; font-size: 13px; }
-      .hero-note { margin-top: 25px; }
-      .hero-visual { height: 340px; border-radius: 150px 150px 3px 3px; }
-      .hero-sticker { right: 14px; bottom: 14px; width: 84px; height: 84px; font-size: 9px; }
-      .trust-bar { justify-content: flex-start; gap: 15px 22px; padding: 18px; font-size: 10px; }
-      .section { padding: 66px 19px; }
-      .section-heading { align-items: flex-start; flex-direction: column; margin-bottom: 25px; }
-      .section-heading > p { font-size: 12px; }
-      .product-grid { gap: 25px 11px; }
-      .product-image { height: clamp(185px, 58vw, 300px); }
-      .product-title-row { flex-direction: column; gap: 0; }
-      .product-title-row h3 { margin-bottom: 3px; font-size: 12px; }
-      .product-price { font-size: 12px; }
-      .product-info p { font-size: 10px; }
-      .product-add { margin-top: 12px; font-size: 10px; }
-      .story { grid-template-columns: 1fr; }
-      .story-image, .story-image img { min-height: 290px; height: 290px; }
-      .story-copy { padding: 48px 23px 53px; }
-      .newsletter { padding: 67px 20px; }
-      footer { padding: 22px 19px; flex-direction: column; align-items: flex-start; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
-    }
-  </style>
-</head>
-<body>
-  <div class="announcement">Livraison offerte dès 50€ <span>—</span> Protège ce qui te ressemble</div>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="logo" href="#accueil" aria-label="Shield, accueil"><span class="logo-mark">S</span>shield</a>
-      <nav class="desktop-nav" aria-label="Navigation principale">
-        <a href="#collection">La collection</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <title>Case Atelier — Coques pour iPhone</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="#" aria-label="Case Atelier, accueil">
+        <span class="brand-mark">CA</span>
+        <span>Case Atelier</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#collection">Collection</a>
+        <a href="#personnalisation">Personnalisation</a>
         <a href="#histoire">Notre histoire</a>
-        <a href="#newsletter">Nos actualités</a>
       </nav>
-      <div class="header-actions">
-        <button class="icon-button" id="search-toggle" aria-label="Rechercher" title="Rechercher">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-        </button>
-        <button class="icon-button cart-button" id="open-cart" aria-label="Ouvrir le panier">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-          <span class="cart-count" id="cart-count">0</span>
-        </button>
-        <button class="icon-button menu-button" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-    <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile">
-      <a href="#collection">La collection</a>
-      <a href="#histoire">Notre histoire</a>
-      <a href="#newsletter">Nos actualités</a>
-    </nav>
-  </header>
+      <button class="cart-button" type="button" aria-label="Ouvrir le panier">
+        Panier <span class="cart-count">0</span>
+      </button>
+    </header>
 
-  <main>
-    <section class="hero" id="accueil">
-      <div class="hero-copy">
-        <span class="eyebrow">Protection avec intention</span>
-        <h1>Ton quotidien.<br>Ton <em>bouclier.</em></h1>
-        <p>Des coques pensées pour protéger ton téléphone sans jamais cacher ta personnalité.</p>
-        <a class="button-primary" href="#collection">Découvrir la collection <span class="arrow">↗</span></a>
-        <div class="hero-note">
-          <div class="avatars" aria-hidden="true"><span class="avatar">A</span><span class="avatar">M</span><span class="avatar">L</span></div>
-          <span>Rejoins plus de 2 000 téléphones bien protégés</span>
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Nouvelle collection</p>
+          <h1>Votre téléphone mérite<br />une belle <em>coque.</em></h1>
+          <p class="hero-text">Des accessoires conçus pour protéger, durer et refléter votre style — sans faire de compromis.</p>
+          <a class="primary-button" href="#collection">
+            Découvrir la collection
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
-      </div>
-      <div class="hero-visual">
-        <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=1100&q=85" alt="Téléphone protégé par une coque élégante dans une ambiance naturelle">
-        <div class="hero-sticker">Fait pour<br>la vraie vie<br>✳</div>
-      </div>
-    </section>
 
-    <div class="trust-bar" aria-label="Nos engagements">
-      <span><b>✳</b> Protection testée</span>
-      <span><b>↗</b> Livraison offerte dès 50€</span>
-      <span><b>♡</b> 30 jours pour changer d’avis</span>
-    </div>
-
-    <section class="section" id="collection">
-      <div class="section-heading">
-        <div><span class="eyebrow">La sélection Shield</span><h2>Un style qui te protège.</h2></div>
-        <p>Des essentiels conçus avec soin, prêts à t’accompagner partout.</p>
-      </div>
-      <form class="search-form" id="search-form" role="search" hidden style="margin-bottom:20px;display:none">
-        <label for="product-search" style="position:absolute;left:-9999px">Rechercher une coque</label>
-        <input id="product-search" type="search" placeholder="Rechercher une coque…" style="width:100%;max-width:420px;padding:13px 14px;border:1px solid #deded7;background:transparent">
-      </form>
-      <div class="filters" aria-label="Filtrer les produits">
-        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">Tout voir</button>
-        <button class="filter-button" type="button" data-filter="best" aria-pressed="false">Best-sellers</button>
-        <button class="filter-button" type="button" data-filter="nature" aria-pressed="false">Inspiré nature</button>
-        <button class="filter-button" type="button" data-filter="minimal" aria-pressed="false">Minimal</button>
-      </div>
-      <div class="product-grid" id="product-grid">
-        <article class="product-card" data-category="best minimal" data-name="Coque Lichen Sauge">
-          <div class="product-image"><img src="https://images.unsplash.com/photo-1603313011108-4d6a86e2d5a9?auto=format&fit=crop&w=700&q=80" alt="Coque Lichen vert sauge" loading="lazy"><span class="product-tag">Best-seller</span><button class="icon-button favorite-button" type="button" aria-label="Ajouter Lichen Sauge aux favoris" aria-pressed="false">♡</button></div>
-          <div class="product-info"><div class="product-title-row"><h3>Lichen — Sauge</h3><span class="product-price">29€</span></div><p>Fine, robuste et inspirée des sous-bois.</p>          <div class="swatches" aria-label="Coloris disponibles"><button class="swatch" type="button" style="background:#a4ae98" data-color="Sauge" aria-label="Choisir le coloris Sauge" aria-pressed="true"></button><button class="swatch" type="button" style="background:#dbd3c4" data-color="Crème" aria-label="Choisir le coloris Crème" aria-pressed="false"></button><button class="swatch" type="button" style="background:#292c29" data-color="Noir" aria-label="Choisir le coloris Noir" aria-pressed="false"></button></div><button class="product-add" type="button" data-product="Lichen — Sauge" data-price="29" data-image="https://images.unsplash.com/photo-1603313011108-4d6a86e2d5a9?auto=format&fit=crop&w=200&q=70">Ajouter au panier — 29€</button></div>
-        </article>
-        <article class="product-card" data-category="nature" data-name="Coque Dune Sable">
-          <div class="product-image"><img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=700&q=80" alt="Coque Dune couleur sable" loading="lazy"><span class="product-tag">Nouveau</span><button class="icon-button favorite-button" type="button" aria-label="Ajouter Dune Sable aux favoris" aria-pressed="false">♡</button></div>
-          <div class="product-info"><div class="product-title-row"><h3>Dune — Sable</h3><span class="product-price">34€</span></div><p>La douceur des paysages au soleil couchant.</p>          <div class="swatches" aria-label="Coloris disponibles"><button class="swatch" type="button" style="background:#c9b394" data-color="Sable" aria-label="Choisir le coloris Sable" aria-pressed="true"></button><button class="swatch" type="button" style="background:#b88772" data-color="Terre cuite" aria-label="Choisir le coloris Terre cuite" aria-pressed="false"></button><button class="swatch" type="button" style="background:#a4ae98" data-color="Sauge" aria-label="Choisir le coloris Sauge" aria-pressed="false"></button></div><button class="product-add" type="button" data-product="Dune — Sable" data-price="34" data-image="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&fit=crop&w=200&q=70">Ajouter au panier — 34€</button></div>
-        </article>
-        <article class="product-card" data-category="best nature" data-name="Coque Herbier Olive">
-          <div class="product-image"><img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=700&q=80" alt="Coque Herbier aux nuances vert olive" loading="lazy"><span class="product-tag">Best-seller</span><button class="icon-button favorite-button" type="button" aria-label="Ajouter Herbier Olive aux favoris" aria-pressed="false">♡</button></div>
-          <div class="product-info"><div class="product-title-row"><h3>Herbier — Olive</h3><span class="product-price">32€</span></div><p>Une touche végétale, toujours avec toi.</p>          <div class="swatches" aria-label="Coloris disponibles"><button class="swatch" type="button" style="background:#77806b" data-color="Olive" aria-label="Choisir le coloris Olive" aria-pressed="true"></button><button class="swatch" type="button" style="background:#d7c6a9" data-color="Sable" aria-label="Choisir le coloris Sable" aria-pressed="false"></button><button class="swatch" type="button" style="background:#d49c91" data-color="Rose" aria-label="Choisir le coloris Rose" aria-pressed="false"></button></div><button class="product-add" type="button" data-product="Herbier — Olive" data-price="32" data-image="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&fit=crop&w=200&q=70">Ajouter au panier — 32€</button></div>
-        </article>
-        <article class="product-card" data-category="minimal" data-name="Coque Minuit Noire">
-          <div class="product-image"><img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=700&q=80" alt="Coque Minuit noire, sobre et minimaliste" loading="lazy"><span class="product-tag">Essentiel</span><button class="icon-button favorite-button" type="button" aria-label="Ajouter Minuit Noire aux favoris" aria-pressed="false">♡</button></div>
-          <div class="product-info"><div class="product-title-row"><h3>Minuit — Noire</h3><span class="product-price">29€</span></div><p>Une silhouette discrète, un caractère affirmé.</p>          <div class="swatches" aria-label="Coloris disponibles"><button class="swatch" type="button" style="background:#292c29" data-color="Noire" aria-label="Choisir le coloris Noire" aria-pressed="true"></button><button class="swatch" type="button" style="background:#ddd8cd" data-color="Ivoire" aria-label="Choisir le coloris Ivoire" aria-pressed="false"></button><button class="swatch" type="button" style="background:#899180" data-color="Sauge" aria-label="Choisir le coloris Sauge" aria-pressed="false"></button></div><button class="product-add" type="button" data-product="Minuit — Noire" data-price="29" data-image="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=200&q=70">Ajouter au panier — 29€</button></div>
-        </article>
-      </div>
-      <p class="empty-results" id="empty-results" hidden>Aucune coque ne correspond à ta recherche. Essaie un autre mot ou un autre filtre.</p>
-    </section>
-
-    <section class="story" id="histoire">
-      <div class="story-image"><img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1000&q=80" alt="Lumière naturelle et matières inspirantes" loading="lazy"></div>
-      <div class="story-copy"><span class="eyebrow">Un peu plus de sens</span><h2>La protection, avec un supplément d’âme.</h2><p>Chez Shield, on croit que protéger son téléphone peut aussi être un choix de style. Alors on imagine des coques solides, agréables à garder en main et pensées pour durer.</p><a class="text-link" href="#collection">Trouver ma coque idéale&nbsp; ↗</a></div>
-    </section>
-
-    <section class="newsletter" id="newsletter">
-      <span class="eyebrow">Une bonne nouvelle de temps en temps</span>
-      <h2>Le meilleur de Shield, dans ta boîte mail.</h2>
-      <p>Nouveautés, inspirations et une surprise de bienvenue t’attendent.</p>
-      <form class="newsletter-form" id="newsletter-form">
-        <label for="email" style="position:absolute;left:-9999px">Ton adresse e-mail</label>
-        <input id="email" type="email" placeholder="Ton adresse e-mail" required>
-        <button type="submit">Je m’inscris&nbsp; ↗</button>
-      </form>
-      <p class="newsletter-message" id="newsletter-message" aria-live="polite"></p>
-    </section>
-  </main>
-
-  <footer><a class="logo" href="#accueil"><span class="logo-mark">S</span>shield</a><p>© 2025 Shield. Protège ce qui te ressemble.</p><a href="#accueil">Retour en haut ↑</a></footer>
-
-  <div class="overlay" id="overlay"></div>
-  <aside class="cart-drawer" id="cart-drawer" aria-label="Ton panier" aria-hidden="true">
-    <div class="cart-heading"><h2>Ton panier <span id="cart-heading-count">(0)</span></h2><button class="icon-button" id="close-cart" aria-label="Fermer le panier">✕</button></div>
-    <div class="cart-items" id="cart-items"><p class="cart-empty">Ton panier attend sa première coque ✳</p></div>
-    <div class="cart-bottom"><div class="cart-total"><span>Sous-total</span><strong id="cart-total">0€</strong></div><button class="button-primary checkout-button" id="checkout-button">Passer à la commande&nbsp; ↗</button></div>
-  </aside>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <script>
-    const cart = [];
-    const grid = document.getElementById("product-grid");
-    const cartDrawer = document.getElementById("cart-drawer");
-    const overlay = document.getElementById("overlay");
-    const toast = document.getElementById("toast");
-    const searchForm = document.getElementById("search-form");
-    const searchInput = document.getElementById("product-search");
-    const filterButtons = document.querySelectorAll(".filter-button");
-    let activeFilter = "all";
-    let toastTimer;
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
-    }
-
-    function renderCart() {
-      const count = cart.reduce((total, item) => total + item.quantity, 0);
-      document.getElementById("cart-count").textContent = count;
-      document.getElementById("cart-heading-count").textContent = `(${count})`;
-      document.getElementById("cart-total").textContent = `${cart.reduce((sum, item) => sum + item.price * item.quantity, 0)}€`;
-      const items = document.getElementById("cart-items");
-      if (!count) {
-        items.innerHTML = '<p class="cart-empty">Ton panier attend sa première coque ✳</p>';
-        return;
-      }
-      items.innerHTML = cart.map((item, index) => `
-        <div class="cart-item">
-          <img src="${item.image}" alt="">
-          <div><h3>${item.name}</h3><p>${item.price}€ l’unité</p>
-            <div class="cart-quantity" aria-label="Quantité">
-              <button type="button" data-action="decrease" data-index="${index}" aria-label="Retirer une unité de ${item.name}">−</button>
-              <span>${item.quantity}</span>
-              <button type="button" data-action="increase" data-index="${index}" aria-label="Ajouter une unité de ${item.name}">+</button>
+        <div class="hero-visual" aria-label="Présentation de coques pour téléphone">
+          <div class="shape shape-one"></div>
+          <div class="shape shape-two"></div>
+          <article class="phone-card phone-card-left">
+            <div class="phone phone-clay">
+              <div class="camera"><i></i><i></i></div>
+              <div class="phone-shine"></div>
             </div>
+          </article>
+          <article class="phone-card phone-card-right">
+            <div class="phone phone-ivory">
+              <div class="camera"><i></i><i></i></div>
+              <div class="phone-shine"></div>
+            </div>
+          </article>
+          <div class="floating-note">
+            <strong>Protection 360°</strong>
+            <span>Testée jusqu’à 2 m</span>
           </div>
-          <strong>${item.price * item.quantity}€</strong>
-        </div>`).join("");
-    }
+        </div>
+      </section>
 
-    function openCart() {
-      cartDrawer.classList.add("open");
-      overlay.classList.add("open");
-      cartDrawer.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      document.getElementById("close-cart").focus();
-    }
-    function closeCart() {
-      cartDrawer.classList.remove("open");
-      overlay.classList.remove("open");
-      cartDrawer.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
-      document.getElementById("open-cart").focus();
-    }
+      <section class="benefits" aria-label="Nos engagements">
+        <div><span>01</span><p><strong>Livraison offerte</strong>Dès 35 € d'achat</p></div>
+        <div><span>02</span><p><strong>Qualité premium</strong>Matériaux durables</p></div>
+        <div><span>03</span><p><strong>Fini à la main</strong>Chaque détail compte</p></div>
+      </section>
 
-    document.querySelectorAll(".product-add").forEach(button => {
-      button.addEventListener("click", () => {
-        const existingItem = cart.find(item => item.name === button.dataset.product);
-        if (existingItem) {
-          existingItem.quantity += 1;
-        } else {
-          cart.push({ name: button.dataset.product, price: Number(button.dataset.price), image: button.dataset.image, quantity: 1 });
-        }
-        renderCart();
-        showToast(`${button.dataset.product} ajouté au panier`);
-      });
-    });
+      <section class="collection" id="collection">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span></span> Les essentiels</p>
+            <h2>Nos coups de cœur</h2>
+          </div>
+          <button class="filter-button" type="button" id="filter-button">Tous les modèles <span>⌄</span></button>
+        </div>
 
-    document.getElementById("open-cart").addEventListener("click", openCart);
-    document.getElementById("close-cart").addEventListener("click", closeCart);
-    overlay.addEventListener("click", closeCart);
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape" && cartDrawer.classList.contains("open")) closeCart();
-    });
-    document.getElementById("cart-items").addEventListener("click", event => {
-      const button = event.target.closest("[data-action]");
-      if (!button) return;
-      const item = cart[Number(button.dataset.index)];
-      if (button.dataset.action === "increase") item.quantity += 1;
-      if (button.dataset.action === "decrease") {
-        item.quantity -= 1;
-        if (item.quantity === 0) cart.splice(Number(button.dataset.index), 1);
-      }
-      renderCart();
-    });
+        <div class="product-grid">
+          <article class="product" data-category="clay">
+            <div class="product-image product-clay">
+              <span class="badge">Nouveau</span>
+              <div class="mini-phone mini-clay"><i></i><i></i></div>
+              <button class="add-button" type="button" aria-label="Ajouter Terracotta au panier">+</button>
+            </div>
+            <div class="product-info">
+              <div><h3>Terracotta</h3><p>Coque souple</p></div>
+              <strong>29 €</strong>
+            </div>
+          </article>
 
-    document.querySelectorAll(".favorite-button").forEach(button => {
-      button.addEventListener("click", () => {
-        const isFavorite = button.getAttribute("aria-pressed") !== "true";
-        button.setAttribute("aria-pressed", String(isFavorite));
-        button.textContent = isFavorite ? "♥" : "♡";
-        const name = button.closest(".product-card").dataset.name;
-        showToast(isFavorite ? `${name} ajouté aux favoris` : `${name} retiré des favoris`);
-      });
-    });
+          <article class="product" data-category="sage">
+            <div class="product-image product-sage">
+              <span class="badge">Best-seller</span>
+              <div class="mini-phone mini-sage"><i></i><i></i></div>
+              <button class="add-button" type="button" aria-label="Ajouter Sauge au panier">+</button>
+            </div>
+            <div class="product-info">
+              <div><h3>Sauge</h3><p>Coque souple</p></div>
+              <strong>29 €</strong>
+            </div>
+          </article>
 
-    function updateProducts() {
-      const query = searchInput.value.trim().toLocaleLowerCase("fr");
-      let visibleCount = 0;
-      document.querySelectorAll(".product-card").forEach(card => {
-        const matchesFilter = activeFilter === "all" || card.dataset.category.split(" ").includes(activeFilter);
-        const matchesSearch = card.dataset.name.toLocaleLowerCase("fr").includes(query);
-        card.hidden = !matchesFilter || !matchesSearch;
-        if (!card.hidden) visibleCount += 1;
-      });
-      document.getElementById("empty-results").hidden = visibleCount > 0;
-      filterButtons.forEach(button => {
-        const isActive = button.dataset.filter === activeFilter;
-        button.classList.toggle("active", isActive);
-        button.setAttribute("aria-pressed", String(isActive));
-      });
-    }
+          <article class="product" data-category="ivory">
+            <div class="product-image product-ivory">
+              <div class="mini-phone mini-ivory"><i></i><i></i></div>
+              <button class="add-button" type="button" aria-label="Ajouter Ivoire au panier">+</button>
+            </div>
+            <div class="product-info">
+              <div><h3>Ivoire</h3><p>Coque souple</p></div>
+              <strong>29 €</strong>
+            </div>
+          </article>
+        </div>
+      </section>
 
-    filterButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        activeFilter = button.dataset.filter;
-        updateProducts();
-      });
-    });
+      <section class="personalization" id="personnalisation">
+        <div class="personalization-copy">
+          <p class="eyebrow light"><span></span> Création sur mesure</p>
+          <h2>Une coque<br />qui vous ressemble.</h2>
+          <p>Initiales, couleurs, motifs... Composez l'accessoire unique de votre téléphone.</p>
+          <a class="secondary-button" href="#">Personnaliser ma coque <span>→</span></a>
+        </div>
+        <div class="custom-preview">
+          <div class="custom-phone">
+            <div class="custom-camera"><i></i><i></i></div>
+            <span>AM</span>
+          </div>
+          <div class="spark spark-one">✦</div>
+          <div class="spark spark-two">✦</div>
+        </div>
+      </section>
+    </main>
 
-    document.getElementById("search-toggle").addEventListener("click", () => {
-      searchForm.hidden = false;
-      searchForm.style.display = "block";
-      document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
-      searchInput.focus({ preventScroll: true });
-    });
-    searchInput.addEventListener("input", updateProducts);
+    <div class="toast" role="status" aria-live="polite">Ajouté au panier</div>
 
-    document.querySelectorAll(".swatch").forEach(swatch => {
-      swatch.addEventListener("click", () => {
-        const card = swatch.closest(".product-card");
-        const color = swatch.dataset.color;
-        const productButton = card.querySelector(".product-add");
-        const productFamily = card.querySelector("h3").textContent.split(" — ")[0];
-        const productName = `${productFamily} — ${color}`;
-        card.querySelectorAll(".swatch").forEach(option => option.setAttribute("aria-pressed", String(option === swatch)));
-        card.querySelector("h3").textContent = productName;
-        card.dataset.name = `Coque ${productName}`;
-        productButton.dataset.product = productName;
-        productButton.textContent = `Ajouter au panier — ${productButton.dataset.price}€`;
-        updateProducts();
-        showToast(`Coloris ${color} sélectionné`);
-      });
-    });
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const mobileNav = document.getElementById("mobile-nav");
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mobileNav.classList.toggle("open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-      menuToggle.setAttribute("aria-label", isOpen ? "Fermer le menu" : "Ouvrir le menu");
-    });
-    mobileNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-      mobileNav.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      menuToggle.setAttribute("aria-label", "Ouvrir le menu");
-    }));
-
-    document.getElementById("newsletter-form").addEventListener("submit", event => {
-      event.preventDefault();
-      const email = document.getElementById("email");
-      if (!email.checkValidity()) {
-        email.reportValidity();
-        return;
-      }
-      document.getElementById("newsletter-message").textContent = "Merci, ton inscription est bien prise en compte !";
-      email.value = "";
-    });
-
-    document.getElementById("checkout-button").addEventListener("click", () => {
-      showToast(cart.length ? "La commande en ligne sera bientôt disponible." : "Ajoute une coque au panier pour continuer.");
-    });
-  </script>
-</body>
+    <script src="script.js"></script>
+  </body>
 </html>
