@@ -320,6 +320,53 @@ h1 em { color: var(--orange); font-weight: 400; }
 .product-info p { margin: 0; color: #65685f; font-size: 12px; line-height: 1.45; }
 .product-info strong { font-size: 14px; }
 
+.product-forest { background: linear-gradient(145deg, #dce9df, #8eae9c); }
+.iphone-18 {
+  width: 175px;
+  height: 322px;
+  position: relative;
+  border: 8px solid #17382f;
+  border-radius: 34px;
+  background: linear-gradient(145deg, #3f6959, #1f463a);
+  box-shadow: 0 28px 38px rgba(24, 51, 46, 0.24);
+  transform: rotate(-4deg);
+  transition: transform 280ms ease;
+}
+.product:hover .iphone-18 { transform: translateY(-8px) rotate(-1deg); }
+.iphone-18-camera {
+  width: 86px;
+  height: 86px;
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 25px);
+  gap: 7px;
+  padding: 9px;
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 22px;
+  background: rgba(226,236,230,.68);
+  box-shadow: 0 6px 14px rgba(24,51,46,.12);
+}
+.iphone-18-camera i {
+  width: 25px;
+  height: 25px;
+  border: 5px solid #18332e;
+  border-radius: 50%;
+  background: #758a80;
+}
+.iphone-18-camera i:last-child { grid-column: 1; }
+.iphone-18-mark {
+  position: absolute;
+  right: 13px;
+  bottom: 28px;
+  color: rgba(255,255,255,.78);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  writing-mode: vertical-rl;
+}
+
 .video-showcase { padding: 82px max(40px, calc((100vw - 1200px) / 2)) 90px; background: #e8eee9; }
 .video-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 32px; }
 .video-heading .eyebrow { margin-bottom: 14px; }
