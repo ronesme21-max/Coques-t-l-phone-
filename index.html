@@ -28,6 +28,14 @@
         <a href="#personnalisation">Personnalisation</a>
         <a href="#histoire">Notre histoire</a>
       </nav>
+      <label class="language-picker">
+        <span class="sr-only">Langue</span>
+        <select id="language-select" aria-label="Langue">
+          <option value="fr">FR</option>
+          <option value="en">EN</option>
+          <option value="es">ES</option>
+        </select>
+      </label>
       <button class="cart-button" type="button" aria-label="Ouvrir le panier">
         Panier <span class="cart-count">0</span>
       </button>
@@ -77,7 +85,7 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow"><span></span> La collection complète</p>
-            <h2>Dix coques, dix styles</h2>
+            <h2>Onze coques, onze styles</h2>
           </div>
           <button class="filter-button" type="button" id="filter-button">Tous les modèles <span>⌄</span></button>
         </div>
@@ -186,14 +194,23 @@
 
           <article class="product" data-category="forest" data-name="Québec" data-price="34">
             <div class="product-image product-forest">
-              <div class="iphone-18" role="img" aria-label="iPhone 18 vert dans une coque SHIELD">
-                <span class="iphone-18-camera"><i></i><i></i><i></i></span>
-                <span class="iphone-18-mark">SHIELD</span>
-              </div>
+              <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Coque de téléphone vert foncé photographiée de près" loading="lazy" />
               <button class="add-button" type="button" aria-label="Ajouter Québec au panier">+</button>
             </div>
             <div class="product-info">
               <div><h3>Québec</h3><p>Vert profond · protection renforcée au quotidien</p></div>
+              <strong>34 €</strong>
+            </div>
+          </article>
+
+          <article class="product" data-category="dakar" data-name="Dakar" data-price="34">
+            <div class="product-image product-dakar">
+              <span class="badge">Édition spéciale</span>
+              <img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Coque de téléphone présentée dans un décor lumineux" loading="lazy" />
+              <button class="add-button" type="button" aria-label="Ajouter Dakar au panier">+</button>
+            </div>
+            <div class="product-info">
+              <div><h3>Dakar</h3><p>Inspirée du Sénégal · teintes chaudes et protection renforcée</p></div>
               <strong>34 €</strong>
             </div>
           </article>
@@ -203,13 +220,13 @@
       <section class="video-showcase" id="videos" aria-labelledby="video-title">
         <div class="video-heading">
           <div>
-            <p class="eyebrow"><span></span> Voyez-la sous tous les angles</p>
+            <p class="eyebrow"><span></span> Packshots de la collection</p>
             <h2 id="video-title">Les détails font<br /><em>la différence.</em></h2>
           </div>
-          <p>Découvrez nos coques en situation, puis voyez comment leurs bords absorbent l’impact d’une chute.</p>
+          <p>Découvrez nos coques en packshots réalistes : matières, coloris et finitions photographiés sous tous les angles.</p>
         </div>
         <div class="video-experience">
-          <div class="video-frame" id="case-slideshow" aria-label="Diaporama de présentation des coques">
+          <div class="video-frame" id="case-slideshow" aria-label="Diaporama de packshots réalistes de coques">
             <figure class="case-slide is-active" data-slide="0">
               <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Coque de téléphone présentée en main" />
               <figcaption>Une coque pensée pour vous accompagner</figcaption>
@@ -218,15 +235,9 @@
               <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Téléphones et coques colorées présentés ensemble" />
               <figcaption>Des couleurs à porter au quotidien</figcaption>
             </figure>
-            <figure class="case-slide drop-slide" data-slide="2" hidden aria-label="Un téléphone tombe, sa coque amortit le choc et le protège">
-              <div class="drop-scene" aria-hidden="true">
-                <span class="drop-label">TEST DE CHUTE</span>
-                <div class="drop-phone"><span class="drop-camera"><i></i><i></i></span><span class="drop-case-mark">SHIELD</span></div>
-                <span class="drop-impact"></span>
-                <span class="drop-floor"></span>
-                <span class="drop-result"><b aria-hidden="true">✓</b> Téléphone protégé</span>
-              </div>
-              <figcaption>La coque amortit l’impact. Le téléphone reste intact.</figcaption>
+            <figure class="case-slide" data-slide="2" hidden>
+              <img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Détail d'une coque de téléphone et de ses finitions" />
+              <figcaption>Des finitions soignées, jusque dans les détails</figcaption>
             </figure>
             <div class="slideshow-controls">
               <button class="slideshow-toggle" id="slideshow-toggle" type="button" aria-label="Mettre le diaporama en pause" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
@@ -241,7 +252,7 @@
             <div class="video-chapters" role="group" aria-label="Chapitres de la démonstration">
               <button class="video-chapter is-active" type="button" data-title="Une coque à portée de main" data-description="Souple et agréable à tenir, elle accompagne les gestes du quotidien sans alourdir votre téléphone." aria-pressed="true"><span>01</span> En main</button>
               <button class="video-chapter" type="button" data-title="Votre couleur, votre style" data-description="Un éventail de teintes et une silhouette fine : choisissez la coque qui vous ressemble." aria-pressed="false"><span>02</span> Les coloris</button>
-              <button class="video-chapter" type="button" data-title="Elle encaisse le choc" data-description="En cas de chute, les bords de la coque absorbent l’impact pour aider à préserver votre téléphone." aria-pressed="false"><span>03</span> Test de chute</button>
+              <button class="video-chapter" type="button" data-title="Des finitions tout en détail" data-description="Découvrez la texture, les découpes précises et les finitions de nos coques." aria-pressed="false"><span>03</span> Les finitions</button>
             </div>
             <a class="video-link" href="#configurateur">Créer ma coque <span aria-hidden="true">↗</span></a>
           </div>
