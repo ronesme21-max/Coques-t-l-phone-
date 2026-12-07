@@ -82,37 +82,37 @@
         </div>
 
         <div class="product-grid">
-          <article class="product" data-category="clay">
+          <article class="product" data-category="clay" data-name="Soleil d'Argile" data-price="29">
             <div class="product-image product-clay">
               <span class="badge">Nouveau</span>
-              <div class="mini-phone mini-clay"><i></i><i></i></div>
-              <button class="add-button" type="button" aria-label="Ajouter Terracotta au panier">+</button>
+              <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Coque de téléphone tenue en main" loading="lazy" />
+              <button class="add-button" type="button" aria-label="Ajouter Soleil d'Argile au panier">+</button>
             </div>
             <div class="product-info">
-              <div><h3>Terracotta</h3><p>Coque souple</p></div>
+              <div><h3>Soleil d'Argile</h3><p>Silicone souple · finition mate</p></div>
               <strong>29 €</strong>
             </div>
           </article>
 
-          <article class="product" data-category="sage">
+          <article class="product" data-category="sage" data-name="Jardin Calme" data-price="29">
             <div class="product-image product-sage">
               <span class="badge">Best-seller</span>
-              <div class="mini-phone mini-sage"><i></i><i></i></div>
-              <button class="add-button" type="button" aria-label="Ajouter Sauge au panier">+</button>
+              <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Sélection de coques et téléphones colorés" loading="lazy" />
+              <button class="add-button" type="button" aria-label="Ajouter Jardin Calme au panier">+</button>
             </div>
             <div class="product-info">
-              <div><h3>Sauge</h3><p>Coque souple</p></div>
+              <div><h3>Jardin Calme</h3><p>Silicone souple · bords renforcés</p></div>
               <strong>29 €</strong>
             </div>
           </article>
 
-          <article class="product" data-category="ivory">
+          <article class="product" data-category="ivory" data-name="Nacre Claire" data-price="29">
             <div class="product-image product-ivory">
-              <div class="mini-phone mini-ivory"><i></i><i></i></div>
-              <button class="add-button" type="button" aria-label="Ajouter Ivoire au panier">+</button>
+              <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&amp;fit=crop&amp;w=900&amp;q=85" alt="Détail d'une coque de téléphone texturée" loading="lazy" />
+              <button class="add-button" type="button" aria-label="Ajouter Nacre Claire au panier">+</button>
             </div>
             <div class="product-info">
-              <div><h3>Ivoire</h3><p>Coque souple</p></div>
+              <div><h3>Nacre Claire</h3><p>Coque translucide · protection anti-rayures</p></div>
               <strong>29 €</strong>
             </div>
           </article>
@@ -124,19 +124,55 @@
           <p class="eyebrow light"><span></span> Création sur mesure</p>
           <h2>Une coque<br />qui vous ressemble.</h2>
           <p>Initiales, couleurs, motifs... Composez l'accessoire unique de votre téléphone.</p>
-          <a class="secondary-button" href="#">Personnaliser ma coque <span>→</span></a>
+          <a class="secondary-button" href="#configurateur">Personnaliser ma coque <span>→</span></a>
         </div>
         <div class="custom-preview">
           <div class="custom-phone">
             <div class="custom-camera"><i></i><i></i></div>
-            <span>AM</span>
+            <span id="preview-initials">AM</span>
           </div>
           <div class="spark spark-one">✦</div>
           <div class="spark spark-two">✦</div>
         </div>
       </section>
+
+      <section class="customizer" id="configurateur" aria-labelledby="customizer-title">
+        <div>
+          <p class="eyebrow"><span></span> À votre image</p>
+          <h2 id="customizer-title">Composez votre coque</h2>
+        </div>
+        <form class="customizer-form" id="customizer-form">
+          <label>Vos initiales <input id="custom-initials" name="initials" type="text" maxlength="3" value="AM" autocomplete="off" /></label>
+          <label>Votre téléphone
+            <select id="custom-model" name="model">
+              <option>iPhone 15</option><option>iPhone 15 Pro</option><option>iPhone 16</option><option>iPhone 16 Pro</option>
+            </select>
+          </label>
+          <label>Couleur
+            <select id="custom-color" name="color">
+              <option value="#eae3d4">Nacre</option><option value="#c9785f">Terracotta</option><option value="#a9cfc0">Sauge</option><option value="#d5b9c9">Lilas poudré</option>
+            </select>
+          </label>
+          <button class="primary-button" type="submit">Ajouter ma création · 34 € <span aria-hidden="true">+</span></button>
+        </form>
+      </section>
     </main>
 
+    <div class="cart-backdrop" id="cart-backdrop" hidden></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-modal="true" role="dialog" aria-hidden="true" inert>
+      <div class="cart-heading"><h2 id="cart-title">Votre panier</h2><button class="icon-button" id="close-cart" type="button" aria-label="Fermer le panier">×</button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-empty" id="cart-empty">Votre panier est encore vide.</div>
+      <div class="cart-summary" id="cart-summary" hidden>
+        <p><span>Sous-total</span><strong id="cart-subtotal">0 €</strong></p>
+        <p><span>Livraison</span><strong id="cart-shipping">Offerte</strong></p>
+        <p class="cart-total"><span>Total</span><strong id="cart-total">0 €</strong></p>
+        <label class="payment-label" for="payment-method">Mode de paiement</label>
+        <select id="payment-method"><option value="">Choisir un mode de paiement</option><option>Carte bancaire</option><option>PayPal</option><option>Apple Pay</option></select>
+        <button class="checkout-button" id="checkout-button" type="button">Confirmer la commande</button>
+        <p class="demo-note">Démo : aucun paiement réel ne sera effectué.</p>
+      </div>
+    </aside>
     <div class="toast" role="status" aria-live="polite">Ajouté au panier</div>
 
     <script src="script.js"></script>
