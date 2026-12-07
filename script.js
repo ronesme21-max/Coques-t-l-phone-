@@ -113,26 +113,156 @@ document.addEventListener("keydown", (event) => {
 });
 
 const initialsInput = document.querySelector("#custom-initials");
-const colorInput = document.querySelector("#custom-color");
 const previewInitials = document.querySelector("#preview-initials");
-const previewPhone = document.querySelector(".custom-phone");
+const customPreviewText = document.querySelector("#custom-preview-text");
+const customizerPhone = document.querySelector("#customizer-phone");
+const photoInput = document.querySelector("#case-photo");
+const photoLayer = document.querySelector("#case-photo-layer");
+const uploadLabel = document.querySelector("#upload-label");
+const removePhotoButton = document.querySelector("#remove-photo");
+let photoUrl = "";
+let selectedColor = { name: "Nacre", value: "#eae3d4" };
+
+function updateCustomizerDetails() {
+  const model = document.querySelector("#custom-model").value;
+  const material = document.querySelector("#custom-material").value;
+  const finish = document.querySelector("#custom-finish").value;
+  document.querySelector("#preview-model").textContent = model;
+  document.querySelector("#preview-finish").textContent = `${material.replace(" souple", "")} · ${finish}`;
+}
 
 initialsInput.addEventListener("input", () => {
-  const initials = initialsInput.value.toUpperCase().slice(0, 3);
-  initialsInput.value = initials;
-  previewInitials.textContent = initials || "AM";
+  const text = initialsInput.value.slice(0, 18);
+  previewInitials.textContent = text;
+  customPreviewText.textContent = text;
 });
-colorInput.addEventListener("change", () => {
-  previewPhone.style.backgroundColor = colorInput.value;
+
+document.querySelectorAll(".color-swatch").forEach((swatch) => {
+  swatch.addEventListener("click", () => {
+    document.querySelectorAll(".color-swatch").forEach((option) => {
+      const selected = option === swatch;
+      option.classList.toggle("is-selected", selected);
+      option.setAttribute("aria-pressed", String(selected));
+    });
+    selectedColor = { name: swatch.dataset.colorName, value: swatch.dataset.color };
+    document.querySelector("#selected-color").textContent = selectedColor.name;
+    customizerPhone.style.backgroundColor = selectedColor.value;
+    document.querySelector(".custom-phone:not(.customizer-phone)").style.backgroundColor = selectedColor.value;
+  });
+});
+
+document.querySelectorAll("#custom-model, #custom-material, #custom-finish").forEach((control) => {
+  control.addEventListener("change", updateCustomizerDetails);
+});
+
+document.querySelector("#custom-type").addEventListener("change", (event) => {
+  customizerPhone.dataset.type = event.target.value;
+  document.querySelector(".custom-phone:not(.customizer-phone)").dataset.type = event.target.value;
+});
+
+photoInput.addEventListener("change", () => {
+  const [file] = photoInput.files;
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    showToast("Choisissez un fichier image");
+    photoInput.value = "";
+    return;
+  }
+  if (file.size > 8 * 1024 * 1024) {
+    showToast("La photo doit faire moins de 8 Mo");
+    photoInput.value = "";
+    return;
+  }
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = URL.createObjectURL(file);
+  photoLayer.style.backgroundImage = `url("${photoUrl}")`;
+  photoLayer.hidden = false;
+  uploadLabel.textContent = file.name;
+  removePhotoButton.hidden = false;
+});
+
+removePhotoButton.addEventListener("click", () => {
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = "";
+  photoInput.value = "";
+  photoLayer.style.backgroundImage = "";
+  photoLayer.hidden = true;
+  uploadLabel.textContent = "Ajouter une photo depuis votre appareil";
+  removePhotoButton.hidden = true;
 });
 
 document.querySelector("#customizer-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const initials = initialsInput.value.trim().toUpperCase() || "AM";
+  const initials = initialsInput.value.trim() || "Sans texte";
   const model = document.querySelector("#custom-model").value;
-  addToCart("Ma coque personnalisée", 34, `${initials} · ${model}`);
+  const material = document.querySelector("#custom-material").value;
+  const finish = document.querySelector("#custom-finish").value;
+  const photo = photoInput.files[0] ? " · photo personnalisée" : "";
+  addToCart("Ma coque personnalisée", 34, `${model} · ${material} · ${finish} · ${selectedColor.name} · ${initials}${photo}`);
   openCart();
 });
+
+const caseSlides = [...document.querySelectorAll(".case-slide")];
+const slideButtons = [...document.querySelectorAll(".video-chapter")];
+const slideshow = document.querySelector("#case-slideshow");
+const slideshowToggle = document.querySelector("#slideshow-toggle");
+const slideDuration = 5200;
+let activeSlide = 0;
+let slideshowTimer;
+let slideshowPaused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function showSlide(index) {
+  activeSlide = (index + caseSlides.length) % caseSlides.length;
+  caseSlides.forEach((slide, slideIndex) => {
+    const active = slideIndex === activeSlide;
+    slide.hidden = !active;
+    slide.classList.toggle("is-active", active);
+    slideButtons[slideIndex].classList.toggle("is-active", active);
+    slideButtons[slideIndex].setAttribute("aria-pressed", String(active));
+  });
+  const activeButton = slideButtons[activeSlide];
+  document.querySelector("#video-step").textContent = `0${activeSlide + 1} / 0${caseSlides.length}`;
+  document.querySelector("#slideshow-count").textContent = `0${activeSlide + 1} / 0${caseSlides.length}`;
+  document.querySelector("#video-chapter-title").textContent = activeButton.dataset.title;
+  document.querySelector("#video-chapter-description").textContent = activeButton.dataset.description;
+  slideshow.classList.remove("is-playing");
+  if (!slideshowPaused) requestAnimationFrame(() => slideshow.classList.add("is-playing"));
+}
+
+function stopSlideshow() {
+  window.clearInterval(slideshowTimer);
+  slideshow.classList.remove("is-playing");
+}
+
+function startSlideshow() {
+  stopSlideshow();
+  if (slideshowPaused) return;
+  slideshow.classList.add("is-playing");
+  slideshowTimer = window.setInterval(() => showSlide(activeSlide + 1), slideDuration);
+}
+
+function updateSlideshowToggle() {
+  slideshowToggle.setAttribute("aria-pressed", String(slideshowPaused));
+  slideshowToggle.setAttribute("aria-label", slideshowPaused ? "Reprendre le diaporama" : "Mettre le diaporama en pause");
+  slideshowToggle.querySelector("span").textContent = slideshowPaused ? "▶" : "Ⅱ";
+}
+
+slideButtons.forEach((button, index) => {
+  button.addEventListener("click", () => {
+    showSlide(index);
+    startSlideshow();
+  });
+});
+
+slideshowToggle.addEventListener("click", () => {
+  slideshowPaused = !slideshowPaused;
+  updateSlideshowToggle();
+  startSlideshow();
+});
+
+updateSlideshowToggle();
+showSlide(0);
+startSlideshow();
 
 document.querySelector("#checkout-button").addEventListener("click", () => {
   const paymentMethod = document.querySelector("#payment-method").value;

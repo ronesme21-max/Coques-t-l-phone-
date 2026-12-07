@@ -24,6 +24,7 @@
       </a>
       <nav class="nav" aria-label="Navigation principale">
         <a href="#collection">Collection</a>
+        <a href="#videos">En vidéo</a>
         <a href="#personnalisation">Personnalisation</a>
         <a href="#histoire">Notre histoire</a>
       </nav>
@@ -119,6 +120,54 @@
         </div>
       </section>
 
+      <section class="video-showcase" id="videos" aria-labelledby="video-title">
+        <div class="video-heading">
+          <div>
+            <p class="eyebrow"><span></span> Voyez-la sous tous les angles</p>
+            <h2 id="video-title">Les détails font<br /><em>la différence.</em></h2>
+          </div>
+          <p>Découvrez nos coques en situation, puis voyez comment leurs bords absorbent l’impact d’une chute.</p>
+        </div>
+        <div class="video-experience">
+          <div class="video-frame" id="case-slideshow" aria-label="Diaporama de présentation des coques">
+            <figure class="case-slide is-active" data-slide="0">
+              <img src="https://images.unsplash.com/photo-1601593346740-925612772716?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Coque de téléphone présentée en main" />
+              <figcaption>Une coque pensée pour vous accompagner</figcaption>
+            </figure>
+            <figure class="case-slide" data-slide="1" hidden>
+              <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?auto=format&amp;fit=crop&amp;w=1200&amp;q=85" alt="Téléphones et coques colorées présentés ensemble" />
+              <figcaption>Des couleurs à porter au quotidien</figcaption>
+            </figure>
+            <figure class="case-slide drop-slide" data-slide="2" hidden aria-label="Un téléphone tombe, sa coque amortit le choc et le protège">
+              <div class="drop-scene" aria-hidden="true">
+                <span class="drop-label">TEST DE CHUTE</span>
+                <div class="drop-phone"><span class="drop-camera"><i></i><i></i></span><span class="drop-case-mark">SHIELD</span></div>
+                <span class="drop-impact"></span>
+                <span class="drop-floor"></span>
+                <span class="drop-result"><b aria-hidden="true">✓</b> Téléphone protégé</span>
+              </div>
+              <figcaption>La coque amortit l’impact. Le téléphone reste intact.</figcaption>
+            </figure>
+            <div class="slideshow-controls">
+              <button class="slideshow-toggle" id="slideshow-toggle" type="button" aria-label="Mettre le diaporama en pause" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+              <div class="slideshow-progress" id="slideshow-progress" aria-hidden="true"><span></span></div>
+              <span class="slideshow-count" id="slideshow-count">01 / 03</span>
+            </div>
+          </div>
+          <div class="video-details">
+            <p class="video-step" id="video-step">01 / 03</p>
+            <h3 id="video-chapter-title">Une coque à portée de main</h3>
+            <p id="video-chapter-description" aria-live="polite">Souple et agréable à tenir, elle accompagne les gestes du quotidien sans alourdir votre téléphone.</p>
+            <div class="video-chapters" role="group" aria-label="Chapitres de la démonstration">
+              <button class="video-chapter is-active" type="button" data-title="Une coque à portée de main" data-description="Souple et agréable à tenir, elle accompagne les gestes du quotidien sans alourdir votre téléphone." aria-pressed="true"><span>01</span> En main</button>
+              <button class="video-chapter" type="button" data-title="Votre couleur, votre style" data-description="Un éventail de teintes et une silhouette fine : choisissez la coque qui vous ressemble." aria-pressed="false"><span>02</span> Les coloris</button>
+              <button class="video-chapter" type="button" data-title="Elle encaisse le choc" data-description="En cas de chute, les bords de la coque absorbent l’impact pour aider à préserver votre téléphone." aria-pressed="false"><span>03</span> Test de chute</button>
+            </div>
+            <a class="video-link" href="#configurateur">Créer ma coque <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+
       <section class="personalization" id="personnalisation">
         <div class="personalization-copy">
           <p class="eyebrow light"><span></span> Création sur mesure</p>
@@ -137,24 +186,59 @@
       </section>
 
       <section class="customizer" id="configurateur" aria-labelledby="customizer-title">
-        <div>
+        <div class="customizer-heading">
           <p class="eyebrow"><span></span> À votre image</p>
           <h2 id="customizer-title">Composez votre coque</h2>
+          <p>Choisissez chaque détail et voyez le résultat prendre forme en direct.</p>
         </div>
-        <form class="customizer-form" id="customizer-form">
-          <label>Vos initiales <input id="custom-initials" name="initials" type="text" maxlength="3" value="AM" autocomplete="off" /></label>
-          <label>Votre téléphone
-            <select id="custom-model" name="model">
-              <option>iPhone 15</option><option>iPhone 15 Pro</option><option>iPhone 16</option><option>iPhone 16 Pro</option>
-            </select>
-          </label>
-          <label>Couleur
-            <select id="custom-color" name="color">
-              <option value="#eae3d4">Nacre</option><option value="#c9785f">Terracotta</option><option value="#a9cfc0">Sauge</option><option value="#d5b9c9">Lilas poudré</option>
-            </select>
-          </label>
-          <button class="primary-button" type="submit">Ajouter ma création · 34 € <span aria-hidden="true">+</span></button>
-        </form>
+        <div class="customizer-layout">
+          <div class="customizer-stage">
+            <div class="custom-phone customizer-phone" id="customizer-phone" aria-label="Aperçu de votre coque personnalisée">
+              <div class="case-photo-layer" id="case-photo-layer" hidden></div>
+              <div class="custom-camera"><i></i><i></i></div>
+              <span id="custom-preview-text">AM</span>
+            </div>
+            <span class="preview-model" id="preview-model">iPhone 15</span>
+            <span class="preview-finish" id="preview-finish">Silicone · Mat</span>
+          </div>
+          <form class="customizer-form" id="customizer-form">
+            <label class="field-wide">Votre téléphone
+              <select id="custom-model" name="model">
+                <option>iPhone 15</option><option>iPhone 15 Pro</option><option>iPhone 16</option><option>iPhone 16 Pro</option><option>iPhone 17</option><option>iPhone 17 Pro</option>
+              </select>
+            </label>
+            <label>Matériau
+              <select id="custom-material" name="material"><option>Silicone souple</option><option>Coque rigide</option><option>Transparent renforcé</option></select>
+            </label>
+            <label>Finition
+              <select id="custom-finish" name="finish"><option>Mate</option><option>Brillante</option><option>Soft touch</option></select>
+            </label>
+            <fieldset class="color-field field-wide">
+              <legend>Couleur de la coque</legend>
+              <div class="color-options">
+                <button class="color-swatch is-selected" type="button" data-color="#eae3d4" data-color-name="Nacre" aria-label="Nacre" aria-pressed="true" style="--swatch-color: #eae3d4"></button>
+                <button class="color-swatch" type="button" data-color="#c9785f" data-color-name="Terracotta" aria-label="Terracotta" aria-pressed="false" style="--swatch-color: #c9785f"></button>
+                <button class="color-swatch" type="button" data-color="#a9cfc0" data-color-name="Sauge" aria-label="Sauge" aria-pressed="false" style="--swatch-color: #a9cfc0"></button>
+                <button class="color-swatch" type="button" data-color="#d5b9c9" data-color-name="Lilas poudré" aria-label="Lilas poudré" aria-pressed="false" style="--swatch-color: #d5b9c9"></button>
+                <button class="color-swatch" type="button" data-color="#273c39" data-color-name="Forêt" aria-label="Forêt" aria-pressed="false" style="--swatch-color: #273c39"></button>
+              </div>
+              <span class="selected-color" id="selected-color">Nacre</span>
+            </fieldset>
+            <label>Texte au dos <span class="optional-label">facultatif</span>
+              <input id="custom-initials" name="initials" type="text" maxlength="18" value="AM" placeholder="Initiales ou petit mot" autocomplete="off" />
+            </label>
+            <label>Style du texte
+              <select id="custom-type" name="type"><option value="serif">Élégant</option><option value="sans">Épuré</option><option value="italic">Manuscrit</option></select>
+            </label>
+            <label class="upload-field field-wide" for="case-photo">
+              <span>Photo au dos <span class="optional-label">facultatif</span></span>
+              <span class="upload-control"><span class="upload-icon" aria-hidden="true">＋</span><span id="upload-label">Ajouter une photo depuis votre appareil</span><span class="upload-hint">JPG, PNG ou WEBP</span></span>
+              <input id="case-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
+            </label>
+            <button class="remove-photo field-wide" id="remove-photo" type="button" hidden>Retirer la photo</button>
+            <button class="primary-button field-wide" type="submit">Ajouter ma création · 34 € <span aria-hidden="true">+</span></button>
+          </form>
+        </div>
       </section>
     </main>
 
